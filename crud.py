@@ -138,8 +138,21 @@ async def update_news(news_id: int, news: NewsCreate, db: AsyncSession) -> NewsR
 
     await db.commit()
     await db.refresh(db_news)
-
     return NewsResponse.model_validate(db_news)
+
+async def partial_update_news(news_id, news, db) -> NewsResponse:
+    db_news = await db.get(News, news_id)
+
+    if not db_news:
+        raise HTTPException(status_code=404, detail="News not found")
+
+    for attr, value in news.model_dump().items():
+        setattr(db_news, attr, value)
+
+    await db.commit()
+    await db.refresh(db_news)
+    return NewsResponse.model_validate(db_news)
+
 
 
 async def delete_news(news_id: int, db: AsyncSession) -> dict:

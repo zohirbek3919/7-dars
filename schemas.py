@@ -24,3 +24,11 @@ class NewsResponse(NewsCreate):
 
     class Config:
         from_attributes = True
+
+class NewsPartialUpdate(BaseModel):
+    content: Optional[str] = None
+    title: Optional[str] = None
+    image: Optional[str] = None
+    video: Optional[str] = None
+    pdf:Optional[str] = None
+    category_id: Optional[int] = None
